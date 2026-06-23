@@ -1,0 +1,20 @@
+services:
+  tapmap:
+    image: olalie/tapmap:latest
+    container_name: tapmap
+    network_mode: "host"
+    pid: "host"
+    restart: unless-stopped
+    volumes:
+      - ./tapmap-data:/data
+    environment:
+      - TAPMAP_IN_DOCKER=1
+      - TAPMAP_PORT=8050
+      # Opcional: Define tus coordenadas para evitar la petición de IP pública externa#Madrid
+      - TAPMAP_LAT=40.4167
+      - TAPMAP_LON=-3.7037
+    # Las siguientes opciones otorgan permisos para poder ver los nombres de los procesos locales
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - apparmor=unconfined
